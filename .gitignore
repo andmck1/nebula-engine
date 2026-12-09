@@ -15,7 +15,7 @@ build-*/
 CMakeFiles/
 CMakeCache.txt
 cmake_install.cmake
-Makefile
+build/**/Makefile
 install_manifest.txt
 compile_commands.json
 
@@ -25,3 +25,6 @@ compile_commands.json
 # data
 data/
 assets/skybox
+
+# make
+!/Makefile

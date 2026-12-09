@@ -2,15 +2,15 @@
 - This is a graphics application built in C++20 using Vulkan for Linux.
 
 # Developer Instructions
-- Never make edits
 - Always check the top level file structure and recursive file structure in src/ first using `ls`. 
-- Always check for available packages in the root CMakeLists.txt
-- Never use auto where possible.
+- Always check for available packages in the root CMakeLists.txt.
 
 # AI Instructions
 - Always compact and summarise before running tasks.
 - This is a British English project so no Americanisms in the code (eg.
   initialise instead of initialize).
+- Use explicit and final identifiers
+- Use const as much as possible
 
 # Architecture and Design
 - Data-oriented design 
@@ -24,14 +24,15 @@
     - Eg. platform, render, etc layers make resources available to the layer above as needed
 - Service locator pattern
     - Interfaces are implemented for services and made available via a global service-locator singleton
+- SOLID principles followed where possible
 
 # Building
-- Run `cmake -G Ninja -B build -DCMAKE_BUILD_TYPE=Debug` then `cmake --build cmake`.
+- Run `cmake -G Ninja -B build -DCMAKE_BUILD_TYPE=Debug` then `cmake --build build` (or `make`).
 
 # Testing
 - doctest is used for testing, with tests sitting with code.
 - Contract-style tests are used with pre- and post-conditions and invariants.
-- To run tests run `./build/bin/nebula-engine-core-tests`
+- To run tests run `./build/bin/nebula-engine-core-tests` (or `make test`)
 
 # Debugging
 - When debugging graphics pipelines used take screenshots of the application.

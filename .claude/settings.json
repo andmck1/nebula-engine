@@ -1,12 +1,14 @@
 {
     "hooks": {
-        "PreToolUse": [
+        "PostToolUse": [
             {
-                "matcher": "Edit|Write|MultiEdit|NotebookEdit",
+                "matcher": "Edit|Write|MultiEdit",
                 "hooks": [
                     {
                         "type": "command",
-                        "command": "echo '{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"deny\",\"permissionDecisionReason\":\"File editing is disabled by a hook.\"}}'"
+                        "command": "jq -r '.tool_response.filePath // .tool_input.file_path // empty' | { read -r f; case \"$f\" in *.c|*.cc|*.cpp|*.cxx|*.h|*.hh|*.hpp|*.hxx) cf=\"$HOME/.local/share/nvim/mason/bin/clang-format\"; [ -x \"$cf\" ] || cf=$(command -v clang-format); if [ -n \"$cf\" ]; then \"$cf\" -i --style=file \"$f\"; else echo '{\"systemMessage\":\"clang-format not found; skipped formatting\"}'; fi ;; esac; } 2>/dev/null || true",
+                        "timeout": 30,
+                        "statusMessage": "Running clang-format"
                     }
                 ]
             }

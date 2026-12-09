@@ -1,20 +1,20 @@
 #pragma once
 
-#include "core_common/services/logging/iloggerservice.h"
-#include "core_common/services/platform/iplatformservice.h"
-#include "core_common/types/return_codes.h"
+#include "coreCommon/services/logging/iLoggerService.h"
+#include "coreCommon/services/platform/iPlatformService.h"
+#include "coreCommon/types/returnCodes.h"
 
 #include <CLI/CLI.hpp>
 
 #include <memory>
 #include <string>
 
-struct ApplicationSettings
+struct applicationSettings
 {
     bool isDebugEnabled_ = false;
 };
 
-class Application
+class application
 {
     public:
     Nebula::Core::ReturnCode run(int argc, char *argv[]);
@@ -24,11 +24,11 @@ class Application
     void initLogging();
     void initPlatform();
 
-    ApplicationSettings settings_{};
+    applicationSettings settings_{};
 
     std::string name_ = "NebulaEngine";
 
     // services
-    std::unique_ptr<Nebula::Core::ILoggerService> logger_;
-    std::unique_ptr<Nebula::Core::IPlatformService> platform_;
+    std::unique_ptr<Nebula::Core::iLoggerService> logger_;
+    std::unique_ptr<Nebula::Core::iPlatformService> platform_;
 };
