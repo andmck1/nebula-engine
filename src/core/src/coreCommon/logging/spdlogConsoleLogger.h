@@ -18,8 +18,8 @@ class spdlogConsoleLogger final : public iLogger
     void warning(std::string message) override;
     void error(std::string message) override;
 
-    LoggingLevel getLevel() const override;
-    void setLevel(LoggingLevel level) override;
+    loggingLevel getLevel() const override;
+    void setLevel(loggingLevel level) override;
 
     private:
     std::string loggerName_;

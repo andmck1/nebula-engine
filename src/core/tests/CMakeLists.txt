@@ -8,7 +8,7 @@ coreCommon/services/logging/testSpdlogLoggerService.cpp
 coreCommon/services/platform/testIInputService.cpp
 coreCommon/services/platform/testInputGLFW.cpp
 coreCommon/services/platform/testIPlatformService.cpp
-coreCommon/services/platform/testLinux.cpp
+coreCommon/services/platform/testPlatformLinux.cpp
 coreCommon/services/platform/testWindowGLFW.cpp
 )
 

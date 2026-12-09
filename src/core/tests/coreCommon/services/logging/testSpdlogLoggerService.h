@@ -3,6 +3,6 @@
 #include "coreCommon/services/logging/spdlogLoggerService.h"
 #include "testILoggerService.h"
 
-namespace NC = Nebula::Core;
+namespace nc = nebula::core;
 
-TEST_CASE_TEMPLATE_INVOKE(iloggerservice_contract, NC::spdlogLoggerService);
+TEST_CASE_TEMPLATE_INVOKE(iloggerservice_contract, nc::spdlogLoggerService);

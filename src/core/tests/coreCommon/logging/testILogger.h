@@ -3,24 +3,24 @@
 #include "coreCommon/logging/iLogger.h"
 #include <doctest/doctest.h>
 
-namespace NC = Nebula::Core;
+namespace nc = nebula::core;
 
 TEST_CASE_TEMPLATE_DEFINE("iLogger contract", Fixture, ilogger_contract)
 {
     SUBCASE("Post-condition: a new logger defaults to INFO")
     {
         Fixture fixture = Fixture("TestLogger");
-        CHECK(fixture.getLevel() == NC::LoggingLevel::INFO);
+        CHECK(fixture.getLevel() == nc::loggingLevel::INFO);
     }
 
     SUBCASE("Post-condition: setLevel applies every valid level")
     {
-        for (int logLevel = NC::LoggingLevel::DEBUG;
-             logLevel <= NC::LoggingLevel::ERROR; logLevel++)
+        for (int logLevel = nc::loggingLevel::DEBUG;
+             logLevel <= nc::loggingLevel::ERROR; logLevel++)
         {
             Fixture fixture = Fixture("TestLogger");
             CAPTURE(logLevel);
-            fixture.setLevel(static_cast<NC::LoggingLevel>(logLevel));
+            fixture.setLevel(static_cast<nc::loggingLevel>(logLevel));
             CHECK(fixture.getLevel() == logLevel);
         }
     }

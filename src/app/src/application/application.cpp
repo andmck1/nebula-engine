@@ -5,7 +5,7 @@
 #include "coreCommon/services/platform/platformLinux.h"
 #include "coreCommon/services/serviceLocator.h"
 
-Nebula::Core::ReturnCode application::run(int argc, char *argv[])
+nebula::core::returnCode application::run(int argc, char *argv[])
 {
     processCLI(argc, argv);
 
@@ -17,7 +17,7 @@ Nebula::Core::ReturnCode application::run(int argc, char *argv[])
     {
         platform_->pollEvents();
     }
-    return Nebula::Core::ReturnCode::SUCCESS;
+    return nebula::core::returnCode::SUCCESS;
 }
 
 void application::processCLI(int argc, char *argv[])
@@ -32,30 +32,30 @@ void application::processCLI(int argc, char *argv[])
 
 void application::initLogging()
 {
-    logger_ = std::make_unique<Nebula::Core::spdlogLoggerService>(name_);
+    logger_ = std::make_unique<nebula::core::spdlogLoggerService>(name_);
     auto *consoleLogger = logger_->getConsoleLogger();
     if (settings_.isDebugEnabled_)
     {
-        consoleLogger->setLevel(Nebula::Core::LoggingLevel::DEBUG);
+        consoleLogger->setLevel(nebula::core::loggingLevel::DEBUG);
         consoleLogger->debug("Logging level set to DEBUG");
     }
     else
     {
-        consoleLogger->setLevel(Nebula::Core::LoggingLevel::INFO);
+        consoleLogger->setLevel(nebula::core::loggingLevel::INFO);
         consoleLogger->info("Logging level set to INFO");
     }
-    Nebula::Core::serviceLocator::setLoggingService(logger_.get());
+    nebula::core::serviceLocator::setLoggingService(logger_.get());
 }
 
 void application::initPlatform()
 {
-    Nebula::Core::platformConfig config = {
+    nebula::core::platformConfig config = {
         "Nebula Engine Demo",
         1280,
         720,
     };
-    platform_ = std::make_unique<Nebula::Core::platformLinux>(config);
+    platform_ = std::make_unique<nebula::core::platformLinux>(config);
     platform_->createWindow();
-    Nebula::Core::serviceLocator::setPlatformService(platform_.get());
-    Nebula::Core::serviceLocator::setInputService(platform_->input.get());
+    nebula::core::serviceLocator::setPlatformService(platform_.get());
+    nebula::core::serviceLocator::setInputService(platform_->input.get());
 }

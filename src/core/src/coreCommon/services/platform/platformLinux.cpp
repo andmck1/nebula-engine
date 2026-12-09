@@ -85,7 +85,7 @@ bool platformLinux::isExitRequested()
 {
     if (glfwWindowShouldClose(window_->window))
         return true;
-    if (input->isKeyPressed(KeyCode::Escape))
+    if (input->isKeyPressed(keyCode::escape))
         return true;
     return false;
 }

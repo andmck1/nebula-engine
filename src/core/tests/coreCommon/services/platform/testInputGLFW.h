@@ -1,6 +1,6 @@
 #include "coreCommon/services/platform/inputGLFW.h"
 #include "testIInputService.h"
 
-namespace NC = Nebula::Core;
+namespace nc = nebula::core;
 
-TEST_CASE_TEMPLATE_INVOKE(iinputservice_contract, NC::inputGLFW);
+TEST_CASE_TEMPLATE_INVOKE(iinputservice_contract, nc::inputGLFW);

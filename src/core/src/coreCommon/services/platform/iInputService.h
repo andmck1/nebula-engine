@@ -3,9 +3,9 @@
 #include <cstdint>
 
 NS_NEBULA_CORE_BEGIN
-enum class KeyCode : int32_t
+enum class keyCode : int32_t
 {
-    Escape = 256,
+    escape = 256,
 };
 
 class iInputService
@@ -13,6 +13,6 @@ class iInputService
     public:
     virtual ~iInputService() = default;
 
-    virtual bool isKeyPressed(KeyCode key) = 0;
+    virtual bool isKeyPressed(keyCode key) = 0;
 };
 NS_NEBULA_CORE_END

@@ -3,7 +3,7 @@
 #include "coreCommon/services/platform/iPlatformService.h"
 #include <doctest/doctest.h>
 
-namespace NC = Nebula::Core;
+namespace nc = nebula::core;
 
 TEST_CASE_TEMPLATE_DEFINE(
     "iPlatformService contract", Fixture, iplatformservice_contract

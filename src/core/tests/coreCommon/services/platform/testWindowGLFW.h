@@ -3,7 +3,7 @@
 #include "coreCommon/services/platform/windowGLFW.h"
 #include <doctest/doctest.h>
 
-namespace NC = Nebula::Core;
+namespace nc = nebula::core;
 
 TEST_CASE("windowGLFW contract")
 {

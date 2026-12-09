@@ -3,7 +3,7 @@
 #include "namespaces.h"
 
 NS_NEBULA_CORE_BEGIN
-enum ReturnCode
+enum returnCode
 {
     SUCCESS = 0,
     COMPLETED = 1,

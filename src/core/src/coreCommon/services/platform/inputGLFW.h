@@ -12,13 +12,13 @@ class inputGLFW : public iInputService
     inputGLFW();
     ~inputGLFW();
 
-    bool isKeyPressed(KeyCode key) override;
+    bool isKeyPressed(keyCode key) override;
     static void keyCallback(
         GLFWwindow *window, int key, int scanecode, int action, int mods
     );
 
     private:
     static inline inputGLFW *instance_;
-    std::unordered_map<KeyCode, bool> keyStates_ = {};
+    std::unordered_map<keyCode, bool> keyStates_ = {};
 };
 NS_NEBULA_CORE_END

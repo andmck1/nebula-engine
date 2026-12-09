@@ -15,9 +15,9 @@ inputGLFW::~inputGLFW()
 {
 }
 
-bool inputGLFW::isKeyPressed(KeyCode keyCode)
+bool inputGLFW::isKeyPressed(keyCode key)
 {
-    auto key_state_iterator = keyStates_.find(static_cast<KeyCode>(keyCode));
+    auto key_state_iterator = keyStates_.find(key);
     if (key_state_iterator != keyStates_.end())
         return key_state_iterator->second;
     return false;
@@ -30,14 +30,14 @@ void inputGLFW::keyCallback(GLFWwindow *, int key, int, int action, int)
     if (!instance_)
         return;
 
-    KeyCode keyCode = static_cast<KeyCode>(key);
+    keyCode pressedKey = static_cast<keyCode>(key);
     if (action == GLFW_PRESS || action == GLFW_REPEAT)
     {
-        instance_->keyStates_[keyCode] = true;
+        instance_->keyStates_[pressedKey] = true;
     }
     else if (action == GLFW_RELEASE)
     {
-        instance_->keyStates_[keyCode] = false;
+        instance_->keyStates_[pressedKey] = false;
     }
 }
 NS_NEBULA_CORE_END

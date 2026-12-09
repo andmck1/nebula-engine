@@ -1,11 +1,11 @@
 #pragma once
 
-#include "coreCommon/services/platform/linux.h"
+#include "coreCommon/services/platform/platformLinux.h"
 #include "testIPlatformService.h"
 
-namespace NC = Nebula::Core;
+namespace nc = nebula::core;
 
-TEST_CASE_TEMPLATE_INVOKE(iplatformservice_contract, NC::platformLinux);
+TEST_CASE_TEMPLATE_INVOKE(iplatformservice_contract, nc::platformLinux);
 
 TEST_CASE("platformLinux contract")
 {
