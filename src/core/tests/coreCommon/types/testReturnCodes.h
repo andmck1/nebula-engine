@@ -3,9 +3,9 @@
 #include "coreCommon/types/returnCodes.h"
 #include <doctest/doctest.h>
 
-namespace nc = nebula::core;
+namespace nc = Nebula::Core;
 
-TEST_CASE("returnCode contract")
+TEST_CASE("ReturnCode contract")
 {
     // Invariants
     // TODO

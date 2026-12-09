@@ -5,7 +5,7 @@
 
 int main(int argc, char *argv[])
 {
-    application app;
+    Application app;
     app.run(argc, argv);
     return 0;
 }

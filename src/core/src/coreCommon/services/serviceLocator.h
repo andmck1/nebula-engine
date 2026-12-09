@@ -1,34 +1,33 @@
 #pragma once
 
+#include "coreCommon/services/iService.h"
 #include "namespaces.h"
-#include "coreCommon/services/logging/iLoggerService.h"
-#include "coreCommon/services/platform/iPlatformService.h"
-#include "coreCommon/services/platform/iInputService.h"
 
+#include <concepts>
 #include <typeindex>
 #include <unordered_map>
 
 NS_NEBULA_CORE_BEGIN
-class serviceLocator
+class ServiceLocator
 {
     public:
-    static iLoggerService *getLoggingService();
-    static void setLoggingService(iLoggerService *loggingService);
-
-    static iPlatformService *getPlatformService();
-    static void setPlatformService(iPlatformService *platformService);
-
-    static iInputService *getInputService();
-    static void setInputService(iInputService *inputService);
+    template <typename ServiceType>
+        requires std::derived_from<ServiceType, IService>
+    static void setService(ServiceType *service)
+    {
+        services_[typeid(ServiceType)] = service;
+    }
 
     private:
-    // TODO - technically this is restricted to certain types only
-    template <typename T> static T *get()
+    template <typename ServiceType>
+        requires std::derived_from<ServiceType, IService>
+    static ServiceType *get()
     {
-        auto services_iterator = services_.find(std::type_index(typeid(T)));
+        auto services_iterator =
+            services_.find(std::type_index(typeid(ServiceType)));
         if (services_iterator != services_.end())
         {
-            return static_cast<T *>(services_iterator->second);
+            return static_cast<ServiceType *>(services_iterator->second);
         }
         return nullptr;
     }

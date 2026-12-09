@@ -2,20 +2,20 @@
 #include "coreCommon/services/serviceLocator.h"
 
 NS_NEBULA_CORE_BEGIN
-inputGLFW::inputGLFW()
+InputGLFW::InputGLFW()
 {
     // TODO - should input be a service?
     instance_ = this;
-    serviceLocator::getLoggingService()->getConsoleLogger()->debug(
+    ServiceLocator::getLoggingService()->getConsoleLogger()->debug(
         "Input system initialised"
     );
 }
 
-inputGLFW::~inputGLFW()
+InputGLFW::~InputGLFW()
 {
 }
 
-bool inputGLFW::isKeyPressed(keyCode key)
+bool InputGLFW::isKeyPressed(KeyCode key)
 {
     auto key_state_iterator = keyStates_.find(key);
     if (key_state_iterator != keyStates_.end())
@@ -23,14 +23,14 @@ bool inputGLFW::isKeyPressed(keyCode key)
     return false;
 }
 
-void inputGLFW::keyCallback(GLFWwindow *, int key, int, int action, int)
+void InputGLFW::keyCallback(GLFWwindow *, int key, int, int action, int)
 {
     // TODO - throw up, required as this function static...maybe if this
     // static service then this works better?
     if (!instance_)
         return;
 
-    keyCode pressedKey = static_cast<keyCode>(key);
+    KeyCode pressedKey = static_cast<KeyCode>(key);
     if (action == GLFW_PRESS || action == GLFW_REPEAT)
     {
         instance_->keyStates_[pressedKey] = true;

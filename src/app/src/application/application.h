@@ -9,26 +9,26 @@
 #include <memory>
 #include <string>
 
-struct applicationSettings
+struct ApplicationSettings
 {
     bool isDebugEnabled_ = false;
 };
 
-class application
+class Application
 {
     public:
-    nebula::core::returnCode run(int argc, char *argv[]);
+    Nebula::Core::ReturnCode run(int argc, char *argv[]);
 
     private:
     void processCLI(int argc, char *argv[]);
     void initLogging();
     void initPlatform();
 
-    applicationSettings settings_{};
+    ApplicationSettings settings_{};
 
     std::string name_ = "NebulaEngine";
 
     // services
-    std::unique_ptr<nebula::core::iLoggerService> logger_;
-    std::unique_ptr<nebula::core::iPlatformService> platform_;
+    std::unique_ptr<Nebula::Core::ILoggerService> logger_;
+    std::unique_ptr<Nebula::Core::IPlatformService> platform_;
 };

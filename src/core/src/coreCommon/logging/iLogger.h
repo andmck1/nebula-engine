@@ -4,7 +4,7 @@
 #include <string>
 
 NS_NEBULA_CORE_BEGIN
-enum loggingLevel
+enum LoggingLevel
 {
     DEBUG,
     INFO,
@@ -12,20 +12,20 @@ enum loggingLevel
     ERROR,
 };
 
-class iLogger
+class ILogger
 {
     public:
-    virtual ~iLogger() = default;
+    virtual ~ILogger() = default;
 
     virtual void debug(std::string message) = 0;
     virtual void info(std::string message) = 0;
     virtual void warning(std::string message) = 0;
     virtual void error(std::string message) = 0;
 
-    virtual loggingLevel getLevel() const = 0;
-    virtual void setLevel(loggingLevel level) = 0;
+    virtual LoggingLevel getLevel() const = 0;
+    virtual void setLevel(LoggingLevel level) = 0;
 
     protected:
-    loggingLevel level_ = loggingLevel::INFO;
+    LoggingLevel level_ = LoggingLevel::INFO;
 };
 NS_NEBULA_CORE_END

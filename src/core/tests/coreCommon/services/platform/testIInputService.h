@@ -3,10 +3,10 @@
 #include "coreCommon/services/platform/iInputService.h"
 #include <doctest/doctest.h>
 
-namespace nc = nebula::core;
+namespace nc = Nebula::Core;
 
 TEST_CASE_TEMPLATE_DEFINE(
-    "iInputService contract", Fixture, iinputservice_contract
+    "IInputService contract", Fixture, iinputservice_contract
 )
 {
 }

@@ -3,24 +3,24 @@
 #include "coreCommon/services/serviceLocator.h"
 #include "fakes/fakeServices.h"
 
-namespace nc = nebula::core;
+namespace nc = Nebula::Core;
 
-// Many concrete services log through the serviceLocator during construction
-// and destruction. This registers a fakeLoggerService for the lifetime of the
+// Many concrete services log through the ServiceLocator during construction
+// and destruction. This registers a FakeLoggerService for the lifetime of the
 // fixture and restores whatever was registered before on destruction.
-struct scopedFakeLoggerService
+struct ScopedFakeLoggerService
 {
-    nc::iLoggerService *previousLogger;
-    fakeLoggerService logger;
+    nc::ILoggerService *previousLogger;
+    FakeLoggerService logger;
 
-    scopedFakeLoggerService()
-        : previousLogger(nc::serviceLocator::getLoggingService())
+    ScopedFakeLoggerService()
+        : previousLogger(nc::ServiceLocator::getLoggingService())
     {
-        nc::serviceLocator::setLoggingService(&logger);
+        nc::ServiceLocator::setLoggingService(&logger);
     }
 
-    ~scopedFakeLoggerService()
+    ~ScopedFakeLoggerService()
     {
-        nc::serviceLocator::setLoggingService(previousLogger);
+        nc::ServiceLocator::setLoggingService(previousLogger);
     }
 };

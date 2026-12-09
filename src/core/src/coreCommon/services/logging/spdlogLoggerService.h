@@ -8,14 +8,14 @@
 #include <string>
 
 NS_NEBULA_CORE_BEGIN
-class spdlogLoggerService final : public iLoggerService
+class SpdlogLoggerService final : public ILoggerService
 {
     public:
-    explicit spdlogLoggerService(std::string loggerName);
+    explicit SpdlogLoggerService(std::string loggerName);
 
-    iLogger *getConsoleLogger() override;
+    ILogger *getConsoleLogger() override;
 
     private:
-    std::unique_ptr<spdlogConsoleLogger> consoleLogger_;
+    std::unique_ptr<SpdlogConsoleLogger> consoleLogger_;
 };
 NS_NEBULA_CORE_END

@@ -5,7 +5,7 @@
 #include "coreCommon/services/platform/platformLinux.h"
 #include "coreCommon/services/serviceLocator.h"
 
-nebula::core::returnCode application::run(int argc, char *argv[])
+Nebula::Core::ReturnCode Application::run(int argc, char *argv[])
 {
     processCLI(argc, argv);
 
@@ -17,10 +17,10 @@ nebula::core::returnCode application::run(int argc, char *argv[])
     {
         platform_->pollEvents();
     }
-    return nebula::core::returnCode::SUCCESS;
+    return Nebula::Core::ReturnCode::SUCCESS;
 }
 
-void application::processCLI(int argc, char *argv[])
+void Application::processCLI(int argc, char *argv[])
 {
     CLI::App cli(name_);
     argv = cli.ensure_utf8(argv);
@@ -30,32 +30,32 @@ void application::processCLI(int argc, char *argv[])
     cli.parse(argc, argv);
 }
 
-void application::initLogging()
+void Application::initLogging()
 {
-    logger_ = std::make_unique<nebula::core::spdlogLoggerService>(name_);
+    logger_ = std::make_unique<Nebula::Core::SpdlogLoggerService>(name_);
     auto *consoleLogger = logger_->getConsoleLogger();
     if (settings_.isDebugEnabled_)
     {
-        consoleLogger->setLevel(nebula::core::loggingLevel::DEBUG);
+        consoleLogger->setLevel(Nebula::Core::LoggingLevel::DEBUG);
         consoleLogger->debug("Logging level set to DEBUG");
     }
     else
     {
-        consoleLogger->setLevel(nebula::core::loggingLevel::INFO);
+        consoleLogger->setLevel(Nebula::Core::LoggingLevel::INFO);
         consoleLogger->info("Logging level set to INFO");
     }
-    nebula::core::serviceLocator::setLoggingService(logger_.get());
+    Nebula::Core::ServiceLocator::setLoggingService(logger_.get());
 }
 
-void application::initPlatform()
+void Application::initPlatform()
 {
-    nebula::core::platformConfig config = {
+    Nebula::Core::PlatformConfig config = {
         "Nebula Engine Demo",
         1280,
         720,
     };
-    platform_ = std::make_unique<nebula::core::platformLinux>(config);
+    platform_ = std::make_unique<Nebula::Core::PlatformLinux>(config);
     platform_->createWindow();
-    nebula::core::serviceLocator::setPlatformService(platform_.get());
-    nebula::core::serviceLocator::setInputService(platform_->input.get());
+    Nebula::Core::ServiceLocator::setPlatformService(platform_.get());
+    Nebula::Core::ServiceLocator::setInputService(platform_->input.get());
 }

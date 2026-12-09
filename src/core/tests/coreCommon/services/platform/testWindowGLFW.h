@@ -3,9 +3,9 @@
 #include "coreCommon/services/platform/windowGLFW.h"
 #include <doctest/doctest.h>
 
-namespace nc = nebula::core;
+namespace nc = Nebula::Core;
 
-TEST_CASE("windowGLFW contract")
+TEST_CASE("WindowGLFW contract")
 {
     // Pre-conditions
     // TODO

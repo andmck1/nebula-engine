@@ -4,11 +4,11 @@
 #include <GLFW/glfw3.h>
 
 NS_NEBULA_CORE_BEGIN
-class windowGLFW
+class WindowGLFW
 {
     public:
-    windowGLFW(uint32_t width, uint32_t height, const char *title);
-    ~windowGLFW();
+    WindowGLFW(uint32_t width, uint32_t height, const char *title);
+    ~WindowGLFW();
 
     const bool isInitialised();
     void shutdown();

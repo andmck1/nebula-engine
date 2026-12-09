@@ -6,19 +6,19 @@
 #include <unordered_map>
 
 NS_NEBULA_CORE_BEGIN
-class inputGLFW : public iInputService
+class InputGLFW final : public IInputService
 {
     public:
-    inputGLFW();
-    ~inputGLFW();
+    InputGLFW();
+    ~InputGLFW();
 
-    bool isKeyPressed(keyCode key) override;
+    bool isKeyPressed(KeyCode key) override;
     static void keyCallback(
         GLFWwindow *window, int key, int scanecode, int action, int mods
     );
 
     private:
-    static inline inputGLFW *instance_;
-    std::unordered_map<keyCode, bool> keyStates_ = {};
+    static inline InputGLFW *instance_;
+    std::unordered_map<KeyCode, bool> keyStates_ = {};
 };
 NS_NEBULA_CORE_END

@@ -7,16 +7,16 @@
 NS_NEBULA_CORE_BEGIN
 namespace
 {
-    const std::unordered_map<loggingLevel, spdlog::level::level_enum>
+    const std::unordered_map<LoggingLevel, spdlog::level::level_enum>
         spdlogLevelMap = {
-            {loggingLevel::DEBUG, spdlog::level::level_enum::debug},
-            {loggingLevel::INFO, spdlog::level::level_enum::info},
-            {loggingLevel::WARNING, spdlog::level::level_enum::warn},
-            {loggingLevel::ERROR, spdlog::level::level_enum::err},
+            {LoggingLevel::DEBUG, spdlog::level::level_enum::debug},
+            {LoggingLevel::INFO, spdlog::level::level_enum::info},
+            {LoggingLevel::WARNING, spdlog::level::level_enum::warn},
+            {LoggingLevel::ERROR, spdlog::level::level_enum::err},
     };
 } // namespace
 
-spdlogConsoleLogger::spdlogConsoleLogger(std::string loggerName)
+SpdlogConsoleLogger::SpdlogConsoleLogger(std::string loggerName)
     : loggerName_(loggerName)
 {
     std::shared_ptr<spdlog::sinks::stdout_color_sink_mt> consoleSink =
@@ -25,34 +25,34 @@ spdlogConsoleLogger::spdlogConsoleLogger(std::string loggerName)
     setLevel(level_);
 }
 
-void spdlogConsoleLogger::debug(std::string message)
+void SpdlogConsoleLogger::debug(std::string message)
 {
     logger_->debug(message);
 }
 
-void spdlogConsoleLogger::info(std::string message)
+void SpdlogConsoleLogger::info(std::string message)
 {
     logger_->info(message);
 }
 
-void spdlogConsoleLogger::warning(std::string message)
+void SpdlogConsoleLogger::warning(std::string message)
 {
     logger_->warn(message);
 }
 
-void spdlogConsoleLogger::error(std::string message)
+void SpdlogConsoleLogger::error(std::string message)
 {
     logger_->error(message);
 }
 
-loggingLevel spdlogConsoleLogger::getLevel() const
+LoggingLevel SpdlogConsoleLogger::getLevel() const
 {
     return level_;
 }
 
-void spdlogConsoleLogger::setLevel(loggingLevel level)
+void SpdlogConsoleLogger::setLevel(LoggingLevel level)
 {
-    std::unordered_map<loggingLevel, spdlog::level::level_enum>::const_iterator
+    std::unordered_map<LoggingLevel, spdlog::level::level_enum>::const_iterator
         spdlogLevelIterator = spdlogLevelMap.find(level);
     if (spdlogLevelIterator == spdlogLevelMap.end())
     {

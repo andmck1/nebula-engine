@@ -5,7 +5,7 @@
 #include <GLFW/glfw3.h>
 
 NS_NEBULA_CORE_BEGIN
-platformLinux::platformLinux(const platformConfig config)
+PlatformLinux::PlatformLinux(const PlatformConfig config)
 {
     config_ = config;
     glfwInitHint(GLFW_PLATFORM, GLFW_PLATFORM_X11);
@@ -13,26 +13,26 @@ platformLinux::platformLinux(const platformConfig config)
     if (glfwInit())
     {
         isGLFWInitialised = true;
-        serviceLocator::getLoggingService()->getConsoleLogger()->debug(
+        ServiceLocator::getLoggingService()->getConsoleLogger()->debug(
             "GLFW initialised successfully"
         );
         return;
     }
-    serviceLocator::getLoggingService()->getConsoleLogger()->error(
+    ServiceLocator::getLoggingService()->getConsoleLogger()->error(
         "GLFW failed to initialise"
     );
 }
 
-platformLinux::~platformLinux()
+PlatformLinux::~PlatformLinux()
 {
     shutdown();
 }
 
-void platformLinux::createWindow()
+void PlatformLinux::createWindow()
 {
     if (!isGLFWInitialised)
     {
-        serviceLocator::getLoggingService()->getConsoleLogger()->error(
+        ServiceLocator::getLoggingService()->getConsoleLogger()->error(
             "Platform not initialised"
         );
         return;
@@ -42,50 +42,50 @@ void platformLinux::createWindow()
     glfwWindowHint(GLFW_CLIENT_API, GLFW_NO_API);
     glfwWindowHint(GLFW_RESIZABLE, GLFW_FALSE);
 
-    window_ = std::make_unique<windowGLFW>(
+    window_ = std::make_unique<WindowGLFW>(
         config_.window_width, config_.window_height,
         config_.window_title.c_str()
     );
 
     if (!window_->isInitialised())
     {
-        serviceLocator::getLoggingService()->getConsoleLogger()->error(
+        ServiceLocator::getLoggingService()->getConsoleLogger()->error(
             "Window creation failed"
         );
         return;
     }
-    input = std::make_unique<inputGLFW>();
-    glfwSetKeyCallback(window_->window, inputGLFW::keyCallback);
+    input = std::make_unique<InputGLFW>();
+    glfwSetKeyCallback(window_->window, InputGLFW::keyCallback);
 
     glfwShowWindow(window_->window);
-    serviceLocator::getLoggingService()->getConsoleLogger()->debug(
+    ServiceLocator::getLoggingService()->getConsoleLogger()->debug(
         "Window created and shown"
     );
 }
 
-void platformLinux::pollEvents()
+void PlatformLinux::pollEvents()
 {
     glfwPollEvents();
 }
 
-void platformLinux::shutdown()
+void PlatformLinux::shutdown()
 {
-    serviceLocator::getLoggingService()->getConsoleLogger()->debug(
+    ServiceLocator::getLoggingService()->getConsoleLogger()->debug(
         "Platform shutting down"
     );
     if (window_)
         window_->shutdown();
     glfwTerminate();
-    serviceLocator::getLoggingService()->getConsoleLogger()->debug(
+    ServiceLocator::getLoggingService()->getConsoleLogger()->debug(
         "Platform shut down complete"
     );
 }
 
-bool platformLinux::isExitRequested()
+bool PlatformLinux::isExitRequested()
 {
     if (glfwWindowShouldClose(window_->window))
         return true;
-    if (input->isKeyPressed(keyCode::escape))
+    if (input->isKeyPressed(KeyCode::escape))
         return true;
     return false;
 }

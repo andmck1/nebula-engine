@@ -9,28 +9,28 @@
 #include <string>
 
 NS_NEBULA_CORE_BEGIN
-struct platformConfig
+struct PlatformConfig
 {
     std::string window_title = "Nebula Engine";
     uint32_t window_width = 1280;
     uint32_t window_height = 720;
 };
 
-class platformLinux : public iPlatformService
+class PlatformLinux final : public IPlatformService
 {
     public:
-    platformLinux(const platformConfig config);
-    ~platformLinux();
+    PlatformLinux(const PlatformConfig config);
+    ~PlatformLinux();
 
     void createWindow() override;
     void pollEvents() override;
     void shutdown() override;
     bool isExitRequested() override;
-    std::unique_ptr<iInputService> input;
+    std::unique_ptr<IInputService> input;
 
     private:
-    platformConfig config_;
-    std::unique_ptr<windowGLFW> window_;
+    PlatformConfig config_;
+    std::unique_ptr<WindowGLFW> window_;
     // TODO - no way to check this through glfw?
     bool isGLFWInitialised;
 };

@@ -3,55 +3,65 @@
 #include "fakes/fakeServices.h"
 #include <doctest/doctest.h>
 
-namespace nc = nebula::core;
+namespace nc = Nebula::Core;
 
 // As we change global state in the tests for service locator as it's a
 // singleton we create a fixture that sets and resets the state on
 // construction/deconstruction
-struct serviceLocatorFixture
+struct ServiceLocatorFixture
 {
-    nc::iLoggerService *previousLogger;
-    nc::iPlatformService *previousPlatform;
-    nc::iInputService *previousInput;
+    nc::ILoggerService *previousLogger;
+    nc::IPlatformService *previousPlatform;
+    nc::IInputService *previousInput;
 
-    fakeLoggerService logger;
-    fakePlatform platform;
-    fakeInput input;
+    FakeLoggerService logger;
+    FakePlatform platform;
+    FakeInput input;
 
-    serviceLocatorFixture()
-        : previousLogger(nc::serviceLocator::getLoggingService()),
-          previousPlatform(nc::serviceLocator::getPlatformService()),
-          previousInput(nc::serviceLocator::getInputService())
+    ServiceLocatorFixture()
+        : previousLogger(nc::ServiceLocator::getLoggingService()),
+          previousPlatform(nc::ServiceLocator::getPlatformService()),
+          previousInput(nc::ServiceLocator::getInputService())
     {
-        nc::serviceLocator::setLoggingService(nullptr);
-        nc::serviceLocator::setPlatformService(nullptr);
-        nc::serviceLocator::setInputService(nullptr);
+        nc::ServiceLocator::setLoggingService(nullptr);
+        nc::ServiceLocator::setPlatformService(nullptr);
+        nc::ServiceLocator::setInputService(nullptr);
     }
 
-    ~serviceLocatorFixture()
+    ~ServiceLocatorFixture()
     {
-        nc::serviceLocator::setLoggingService(previousLogger);
-        nc::serviceLocator::setPlatformService(previousPlatform);
-        nc::serviceLocator::setInputService(previousInput);
+        nc::ServiceLocator::setLoggingService(previousLogger);
+        nc::ServiceLocator::setPlatformService(previousPlatform);
+        nc::ServiceLocator::setInputService(previousInput);
     }
 };
 
-TEST_CASE_FIXTURE(serviceLocatorFixture, "serviceLocator contract")
+TEST_CASE_FIXTURE(ServiceLocatorFixture, "ServiceLocator contract")
 {
-    SUBCASE("Pre-condition: Getting an unregistered service returns nullptr")
+    SUBCASE("Post-condition: Getting an unregistered service returns nullptr")
     {
-        CHECK(nc::serviceLocator::getLoggingService() == nullptr);
-        CHECK(nc::serviceLocator::getPlatformService() == nullptr);
-        CHECK(nc::serviceLocator::getInputService() == nullptr);
+        CHECK(nc::ServiceLocator::getLoggingService() == nullptr);
+        CHECK(nc::ServiceLocator::getPlatformService() == nullptr);
+        CHECK(nc::ServiceLocator::getInputService() == nullptr);
     }
 
     SUBCASE("Post-condition: Get returns what was passed to Set")
     {
-        nc::serviceLocator::setLoggingService(&logger);
-        CHECK(nc::serviceLocator::getLoggingService() == &logger);
-        nc::serviceLocator::setPlatformService(&platform);
-        CHECK(nc::serviceLocator::getPlatformService() == &platform);
-        nc::serviceLocator::setInputService(&input);
-        CHECK(nc::serviceLocator::getInputService() == &input);
+        nc::ServiceLocator::setLoggingService(&logger);
+        CHECK(nc::ServiceLocator::getLoggingService() == &logger);
+        nc::ServiceLocator::setPlatformService(&platform);
+        CHECK(nc::ServiceLocator::getPlatformService() == &platform);
+        nc::ServiceLocator::setInputService(&input);
+        CHECK(nc::ServiceLocator::getInputService() == &input);
+    }
+
+    SUBCASE("Post-condition: Setting a nullptr unsets the service")
+    {
+        nc::ServiceLocator::setLoggingService(nullptr);
+        CHECK(nc::ServiceLocator::getLoggingService() == nullptr);
+        nc::ServiceLocator::setPlatformService(nullptr);
+        CHECK(nc::ServiceLocator::getPlatformService() == nullptr);
+        nc::ServiceLocator::setInputService(nullptr);
+        CHECK(nc::ServiceLocator::getInputService() == nullptr);
     }
 }

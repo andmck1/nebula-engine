@@ -1,32 +1,32 @@
 #include "coreCommon/services/serviceLocator.h"
 
 NS_NEBULA_CORE_BEGIN
-iLoggerService *serviceLocator::getLoggingService()
+ILoggerService *ServiceLocator::getLoggingService()
 {
-    return serviceLocator::get<iLoggerService>();
+    return ServiceLocator::get<ILoggerService>();
 }
 
-void serviceLocator::setLoggingService(iLoggerService *loggingService)
+void ServiceLocator::setLoggingService(ILoggerService *loggingService)
 {
-    services_[typeid(iLoggerService)] = loggingService;
+    services_[typeid(ILoggerService)] = loggingService;
 }
 
-iPlatformService *serviceLocator::getPlatformService()
+IPlatformService *ServiceLocator::getPlatformService()
 {
-    return serviceLocator::get<iPlatformService>();
+    return ServiceLocator::get<IPlatformService>();
 }
 
-void serviceLocator::setPlatformService(iPlatformService *platformService)
+void ServiceLocator::setPlatformService(IPlatformService *platformService)
 {
-    services_[typeid(iPlatformService)] = platformService;
+    services_[typeid(IPlatformService)] = platformService;
 }
-iInputService *serviceLocator::getInputService()
+IInputService *ServiceLocator::getInputService()
 {
-    return serviceLocator::get<iInputService>();
+    return ServiceLocator::get<IInputService>();
 }
 
-void serviceLocator::setInputService(iInputService *inputService)
+void ServiceLocator::setInputService(IInputService *inputService)
 {
-    services_[typeid(iInputService)] = inputService;
+    services_[typeid(IInputService)] = inputService;
 }
 NS_NEBULA_CORE_END

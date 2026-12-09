@@ -4,11 +4,11 @@
 #include "namespaces.h"
 
 NS_NEBULA_CORE_BEGIN
-class iLoggerService
+class ILoggerService
 {
     public:
-    virtual ~iLoggerService() = default;
+    virtual ~ILoggerService() = default;
 
-    virtual iLogger *getConsoleLogger() = 0;
+    virtual ILogger *getConsoleLogger() = 0;
 };
 NS_NEBULA_CORE_END

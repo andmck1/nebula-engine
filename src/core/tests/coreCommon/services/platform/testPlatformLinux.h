@@ -3,11 +3,11 @@
 #include "coreCommon/services/platform/platformLinux.h"
 #include "testIPlatformService.h"
 
-namespace nc = nebula::core;
+namespace nc = Nebula::Core;
 
-TEST_CASE_TEMPLATE_INVOKE(iplatformservice_contract, nc::platformLinux);
+TEST_CASE_TEMPLATE_INVOKE(iplatformservice_contract, nc::PlatformLinux);
 
-TEST_CASE("platformLinux contract")
+TEST_CASE("PlatformLinux contract")
 {
     // Pre-conditions
     // TODO

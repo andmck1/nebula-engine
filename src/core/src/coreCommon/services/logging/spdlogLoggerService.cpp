@@ -1,12 +1,12 @@
 #include "coreCommon/services/logging/spdlogLoggerService.h"
 
 NS_NEBULA_CORE_BEGIN
-spdlogLoggerService::spdlogLoggerService(std::string loggerName)
-    : consoleLogger_(std::make_unique<spdlogConsoleLogger>(loggerName))
+SpdlogLoggerService::SpdlogLoggerService(std::string loggerName)
+    : consoleLogger_(std::make_unique<SpdlogConsoleLogger>(loggerName))
 {
 }
 
-iLogger *spdlogLoggerService::getConsoleLogger()
+ILogger *SpdlogLoggerService::getConsoleLogger()
 {
     return consoleLogger_.get();
 }

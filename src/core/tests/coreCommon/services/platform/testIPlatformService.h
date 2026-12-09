@@ -3,10 +3,10 @@
 #include "coreCommon/services/platform/iPlatformService.h"
 #include <doctest/doctest.h>
 
-namespace nc = nebula::core;
+namespace nc = Nebula::Core;
 
 TEST_CASE_TEMPLATE_DEFINE(
-    "iPlatformService contract", Fixture, iplatformservice_contract
+    "IPlatformService contract", Fixture, iplatformservice_contract
 )
 {
     // Pre-conditions
