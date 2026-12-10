@@ -26,26 +26,6 @@ WindowGLFW::WindowGLFW(uint32_t width, uint32_t height, const char *title)
     logger->debug("GLFW window created");
     glfwSetWindowCloseCallback(window, closeCallback);
 
-    try
-    {
-        glfwMakeContextCurrent(window);
-    }
-    catch (int errorCode)
-    {
-        switch (errorCode)
-        {
-        case GLFW_NO_WINDOW_CONTEXT:
-            logger->debug("No window context");
-            break;
-        case GLFW_NOT_INITIALIZED:
-            logger->debug("GLFW not initialised");
-            break;
-        case GLFW_PLATFORM_ERROR:
-            logger->debug("Unknown platform error");
-            break;
-        }
-    }
-
     isInitialised_ = true;
 }
 
@@ -59,16 +39,40 @@ bool WindowGLFW::getIsInitialised() const
     return isInitialised_;
 }
 
-NC::ReturnCode WindowGLFW::resize(uint32_t height, uint32_t width)
+NC::ReturnCode WindowGLFW::resize(uint32_t width, uint32_t height)
 {
+    ILogger *logger =
+        ServiceLocator::getService<ILoggerService>()->getConsoleLogger();
+
+    logger->debug(
+        std::format("Resizing window to height: {}, width: {}", height, width)
+    );
+    glfwSetWindowSize(window, height, width);
+
+    const char **description;
+    const int errorCode = glfwGetError(description);
+    switch (errorCode)
+    {
+    case GLFW_NOT_INITIALIZED:
+        logger->debug("GLFW not initialised, exiting");
+        break;
+    case GLFW_PLATFORM_ERROR:
+        logger->error(std::format("Unknown platform error: {}", *description));
+        return NC::ReturnCode::FAILED;
+    default:
+        logger->error(std::format("Unsupported error: {}", *description));
+        return NC::ReturnCode::UNSUPPORTED;
+    }
+    return NC::ReturnCode::SUCCESS;
 }
 
-uint32_t WindowGLFW::getHeight() const
+std::pair<uint32_t, uint32_t> WindowGLFW::getWindowDimensions() const
 {
-}
-
-uint32_t WindowGLFW::getWidth() const
-{
+    int width = 0;
+    int height = 0;
+    glfwGetWindowSize(window, &width, &height);
+    auto windowDimensions = std::pair<uint32_t, uint32_t>(height, width);
+    return windowDimensions;
 }
 
 NC::ReturnCode WindowGLFW::shutdown()
@@ -85,24 +89,23 @@ NC::ReturnCode WindowGLFW::shutdown()
     if (isInitialised_)
     {
         logger->debug("Destroying GLFW window");
-        try
+        glfwDestroyWindow(window);
+
+        const char **description;
+        const int errorCode = glfwGetError(description);
+        switch (errorCode)
         {
-            glfwDestroyWindow(window);
-        }
-        catch (int errorCode)
-        {
-            switch (errorCode)
-            {
-            case GLFW_NOT_INITIALIZED:
-                logger->debug("GLFW not initialised, exiting");
-                break;
-            case GLFW_PLATFORM_ERROR:
-                logger->debug("Unknown platform error");
-                return NC::ReturnCode::FAILED;
-            default:
-                logger->error(std::format("Error not supported {}", errorCode));
-                return NC::ReturnCode::FAILED;
-            }
+        case GLFW_NOT_INITIALIZED:
+            logger->debug("GLFW not initialised, exiting");
+            break;
+        case GLFW_PLATFORM_ERROR:
+            logger->error(
+                std::format("Unknown platform error: {}", *description)
+            );
+            return NC::ReturnCode::FAILED;
+        default:
+            logger->error(std::format("Error not supported: {}", *description));
+            return NC::ReturnCode::UNSUPPORTED;
         }
     }
     else

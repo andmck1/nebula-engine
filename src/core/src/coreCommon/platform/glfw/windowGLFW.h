@@ -12,12 +12,11 @@ class WindowGLFW final : public IWindow
     WindowGLFW(uint32_t width, uint32_t height, const char *title);
     ~WindowGLFW();
 
-    bool getIsInitialised() const override;
     NC::ReturnCode shutdown() override;
-    NC::ReturnCode resize(uint32_t height, uint32_t width) override;
+    NC::ReturnCode resize(uint32_t width, uint32_t height) override;
 
-    uint32_t getHeight() const override;
-    uint32_t getWidth() const override;
+    bool getIsInitialised() const override;
+    virtual std::pair<uint32_t, uint32_t> getWindowDimensions() const override;
 
     GLFWwindow *window;
 

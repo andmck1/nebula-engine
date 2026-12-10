@@ -4,6 +4,7 @@
 #include "coreCommon/platform/iWindow.h"
 
 #include <cstdint>
+#include <utility>
 
 class FakeInput final : public NC::IInput
 {
@@ -30,19 +31,14 @@ class FakeWindow final : public NC::IWindow
 
     NC::ReturnCode resize(const uint32_t height, const uint32_t width) override
     {
-        height_ = height;
         width_ = width;
+        height_ = height;
         return NC::ReturnCode::SUCCESS;
     }
 
-    uint32_t getHeight() const override
+    std::pair<uint32_t, uint32_t> getWindowDimensions() const override
     {
-        return height_;
-    }
-
-    uint32_t getWidth() const override
-    {
-        return width_;
+        return std::pair<uint32_t, uint32_t>(width_, height_);
     }
 
     private:
