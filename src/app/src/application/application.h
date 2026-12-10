@@ -29,6 +29,6 @@ class Application
     std::string name_ = "NebulaEngine";
 
     // services
-    std::unique_ptr<Nebula::Core::ILoggerService> logger_;
-    std::unique_ptr<Nebula::Core::IPlatformService> platform_;
+    std::unique_ptr<Nebula::Core::ILoggerService> loggerService_;
+    std::unique_ptr<Nebula::Core::IPlatformService> platformService_;
 };

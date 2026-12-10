@@ -1,4 +1,5 @@
 #include "coreCommon/services/platform/inputGLFW.h"
+#include "coreCommon/services/logging/iLoggerService.h"
 #include "coreCommon/services/serviceLocator.h"
 
 NS_NEBULA_CORE_BEGIN
@@ -6,7 +7,7 @@ InputGLFW::InputGLFW()
 {
     // TODO - should input be a service?
     instance_ = this;
-    ServiceLocator::getLoggingService()->getConsoleLogger()->debug(
+    ServiceLocator::getService<ILoggerService>()->getConsoleLogger()->debug(
         "Input system initialised"
     );
 }

@@ -4,32 +4,20 @@
 #include "coreCommon/services/logging/iLoggerService.h"
 #include "coreCommon/services/platform/iInputService.h"
 #include "coreCommon/services/platform/iPlatformService.h"
+#include "fakes/fakeLoggers.h"
 
-namespace nc = Nebula::Core;
+namespace NC = Nebula::Core;
 
-class FakeLogger final : public nc::ILogger
+template <typename ServiceInterface> class FakeService : public ServiceInterface
 {
     public:
-    void debug(std::string) override{};
-    void info(std::string) override{};
-    void warning(std::string) override{};
-    void error(std::string) override{};
-
-    nc::LoggingLevel getLevel() const override
-    {
-        return level_;
-    };
-
-    void setLevel(nc::LoggingLevel logLevel) override
-    {
-        level_ = logLevel;
-    }
+    using Interface = ServiceInterface;
 };
 
-class FakeLoggerService final : public nc::ILoggerService
+class FakeLoggerService final : public FakeService<NC::ILoggerService>
 {
     public:
-    nc::ILogger *getConsoleLogger() override
+    NC::ILogger *getConsoleLogger() override
     {
         return &consoleLogger;
     }
@@ -37,7 +25,7 @@ class FakeLoggerService final : public nc::ILoggerService
     FakeLogger consoleLogger;
 };
 
-class FakePlatform final : public nc::IPlatformService
+class FakePlatformService final : public FakeService<NC::IPlatformService>
 {
     public:
     void createWindow() override {};
@@ -49,10 +37,10 @@ class FakePlatform final : public nc::IPlatformService
     };
 };
 
-class FakeInput final : public nc::IInputService
+class FakeInputService final : public FakeService<NC::IInputService>
 {
     public:
-    bool isKeyPressed(nc::KeyCode key) override
+    bool isKeyPressed(NC::KeyCode key) override
     {
         return false;
     };

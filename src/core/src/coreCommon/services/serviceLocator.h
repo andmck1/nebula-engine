@@ -18,10 +18,9 @@ class ServiceLocator
         services_[typeid(ServiceType)] = service;
     }
 
-    private:
     template <typename ServiceType>
         requires std::derived_from<ServiceType, IService>
-    static ServiceType *get()
+    static ServiceType *getService()
     {
         auto services_iterator =
             services_.find(std::type_index(typeid(ServiceType)));

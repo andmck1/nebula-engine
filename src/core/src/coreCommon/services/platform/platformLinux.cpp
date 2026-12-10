@@ -1,4 +1,6 @@
 #include "coreCommon/services/platform/platformLinux.h"
+#include "coreCommon/logging/iLogger.h"
+#include "coreCommon/services/logging/iLoggerService.h"
 #include "coreCommon/services/platform/inputGLFW.h"
 #include "coreCommon/services/serviceLocator.h"
 
@@ -7,20 +9,19 @@
 NS_NEBULA_CORE_BEGIN
 PlatformLinux::PlatformLinux(const PlatformConfig config)
 {
+    ILogger *logger =
+        ServiceLocator::getService<ILoggerService>()->getConsoleLogger();
+
     config_ = config;
     glfwInitHint(GLFW_PLATFORM, GLFW_PLATFORM_X11);
 
     if (glfwInit())
     {
         isGLFWInitialised = true;
-        ServiceLocator::getLoggingService()->getConsoleLogger()->debug(
-            "GLFW initialised successfully"
-        );
+        logger->debug("GLFW initialised successfully");
         return;
     }
-    ServiceLocator::getLoggingService()->getConsoleLogger()->error(
-        "GLFW failed to initialise"
-    );
+    logger->error("GLFW failed to initialise");
 }
 
 PlatformLinux::~PlatformLinux()
@@ -30,11 +31,12 @@ PlatformLinux::~PlatformLinux()
 
 void PlatformLinux::createWindow()
 {
+    ILogger *logger =
+        ServiceLocator::getService<ILoggerService>()->getConsoleLogger();
+
     if (!isGLFWInitialised)
     {
-        ServiceLocator::getLoggingService()->getConsoleLogger()->error(
-            "Platform not initialised"
-        );
+        logger->error("Platform not initialised");
         return;
     }
 
@@ -49,18 +51,14 @@ void PlatformLinux::createWindow()
 
     if (!window_->isInitialised())
     {
-        ServiceLocator::getLoggingService()->getConsoleLogger()->error(
-            "Window creation failed"
-        );
+        logger->error("Window creation failed");
         return;
     }
     input = std::make_unique<InputGLFW>();
     glfwSetKeyCallback(window_->window, InputGLFW::keyCallback);
 
     glfwShowWindow(window_->window);
-    ServiceLocator::getLoggingService()->getConsoleLogger()->debug(
-        "Window created and shown"
-    );
+    logger->debug("Window created and shown");
 }
 
 void PlatformLinux::pollEvents()
@@ -70,15 +68,14 @@ void PlatformLinux::pollEvents()
 
 void PlatformLinux::shutdown()
 {
-    ServiceLocator::getLoggingService()->getConsoleLogger()->debug(
-        "Platform shutting down"
-    );
+    ILogger *logger =
+        ServiceLocator::getService<ILoggerService>()->getConsoleLogger();
+
+    logger->debug("Platform shutting down");
     if (window_)
         window_->shutdown();
     glfwTerminate();
-    ServiceLocator::getLoggingService()->getConsoleLogger()->debug(
-        "Platform shut down complete"
-    );
+    logger->debug("Platform shut down complete");
 }
 
 bool PlatformLinux::isExitRequested()

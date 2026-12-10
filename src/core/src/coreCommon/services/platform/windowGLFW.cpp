@@ -1,11 +1,16 @@
 #include "coreCommon/services/platform/windowGLFW.h"
+#include "coreCommon/logging/iLogger.h"
+#include "coreCommon/services/logging/iLoggerService.h"
 #include "coreCommon/services/serviceLocator.h"
 #include <format>
 
 NS_NEBULA_CORE_BEGIN
 WindowGLFW::WindowGLFW(uint32_t width, uint32_t height, const char *title)
 {
-    ServiceLocator::getLoggingService()->getConsoleLogger()->debug(
+    ILogger *logger =
+        ServiceLocator::getService<ILoggerService>()->getConsoleLogger();
+
+    logger->debug(
         std::format("Creating GLFW window: {}x{} '{}'", width, height, title)
     );
     window = glfwCreateWindow(
@@ -14,15 +19,11 @@ WindowGLFW::WindowGLFW(uint32_t width, uint32_t height, const char *title)
     );
     if (!window)
     {
-        ServiceLocator::getLoggingService()->getConsoleLogger()->error(
-            "Failed to create window"
-        );
+        logger->error("Failed to create window");
         return;
     }
 
-    ServiceLocator::getLoggingService()->getConsoleLogger()->debug(
-        "GLFW window created"
-    );
+    logger->debug("GLFW window created");
     glfwSetWindowCloseCallback(window, closeCallback);
     glfwMakeContextCurrent(window);
 }
@@ -39,11 +40,12 @@ const bool WindowGLFW::isInitialised()
 
 void WindowGLFW::shutdown()
 {
+    ILogger *logger =
+        ServiceLocator::getService<ILoggerService>()->getConsoleLogger();
+
     if (window)
     {
-        ServiceLocator::getLoggingService()->getConsoleLogger()->debug(
-            "Destroying GLFW window"
-        );
+        logger->debug("Destroying GLFW window");
         glfwDestroyWindow(window);
         window = nullptr;
     }
