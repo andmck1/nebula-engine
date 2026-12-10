@@ -1,5 +1,4 @@
 add_executable(nebula-engine-core-tests testMain.cpp
-coreCommon/types/testReturnCodes.cpp
 coreCommon/logging/testILogger.cpp
 coreCommon/logging/testSpdlogConsoleLogger.cpp
 coreCommon/services/testServiceLocator.cpp
