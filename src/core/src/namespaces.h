@@ -11,3 +11,8 @@
 #define NS_NEBULA_CORE_END                                                     \
     }                                                                          \
     NS_NEBULA_END
+
+namespace Nebula::Core
+{
+}
+namespace NC = Nebula::Core;

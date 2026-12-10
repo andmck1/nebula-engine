@@ -1,19 +1,26 @@
-#include "coreCommon/services/platform/inputGLFW.h"
-#include "coreCommon/services/logging/iLoggerService.h"
+#include "coreCommon/platform/glfw/inputGLFW.h"
+#include "coreCommon/logging/iLoggerService.h"
 #include "coreCommon/services/serviceLocator.h"
+
+#include <cassert>
 
 NS_NEBULA_CORE_BEGIN
 InputGLFW::InputGLFW()
 {
-    // TODO - should input be a service?
-    instance_ = this;
-    ServiceLocator::getService<ILoggerService>()->getConsoleLogger()->debug(
-        "Input system initialised"
+    ILoggerService *const loggerService =
+        ServiceLocator::getService<ILoggerService>();
+    assert(
+        loggerService != nullptr &&
+        "Pre-condition: ILoggerService must be registered before InputGLFW"
     );
+
+    instance_ = this;
+    loggerService->getConsoleLogger()->debug("Input system initialised");
 }
 
 InputGLFW::~InputGLFW()
 {
+    instance_ = nullptr;
 }
 
 bool InputGLFW::isKeyPressed(KeyCode key)
@@ -26,8 +33,6 @@ bool InputGLFW::isKeyPressed(KeyCode key)
 
 void InputGLFW::keyCallback(GLFWwindow *, int key, int, int action, int)
 {
-    // TODO - throw up, required as this function static...maybe if this
-    // static service then this works better?
     if (!instance_)
         return;
 

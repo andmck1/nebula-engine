@@ -1,11 +1,9 @@
 #include "application.h"
 
-#include "coreCommon/services/logging/iLoggerService.h"
-#include "coreCommon/services/logging/spdlogLoggerService.h"
-#include "coreCommon/services/platform/platformLinux.h"
+#include "coreCommon/logging/iLoggerService.h"
+#include "coreCommon/logging/spdlog/spdlogLoggerService.h"
+#include "coreCommon/platform/linux/platformServiceLinux.h"
 #include "coreCommon/services/serviceLocator.h"
-
-namespace NC = Nebula::Core;
 
 Nebula::Core::ReturnCode Application::run(int argc, char *argv[])
 {
@@ -60,10 +58,8 @@ void Application::initPlatform()
     };
     platformService_ = std::make_unique<Nebula::Core::PlatformLinux>(config);
     platformService_->createWindow();
+    platformService_->createInput();
     Nebula::Core::ServiceLocator::setService<NC::IPlatformService>(
         platformService_.get()
-    );
-    Nebula::Core::ServiceLocator::setService<NC::IInputService>(
-        platformService_->input.get()
     );
 }

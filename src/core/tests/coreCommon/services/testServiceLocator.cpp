@@ -3,10 +3,8 @@
 #include "fakes/fakeServices.h"
 #include <doctest/doctest.h>
 
-namespace NC = Nebula::Core;
-
 #define SERVICES_FOR_TESTING                                                   \
-    FakeLoggerService, FakePlatformService, FakeInputService
+    FakeLoggerService, FakePlatformService
 
 TEST_CASE_TEMPLATE(
     "ServiceLocator contract", FakeServiceType, SERVICES_FOR_TESTING

@@ -1,4 +1,4 @@
-#include "coreCommon/logging/spdlogConsoleLogger.h"
+#include "coreCommon/logging/spdlog/spdlogConsoleLogger.h"
 
 #include <format>
 #include <spdlog/sinks/stdout_color_sinks.h>

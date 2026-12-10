@@ -1,12 +1,12 @@
 #pragma once
 
 #include "coreCommon/logging/iLogger.h"
-#include "coreCommon/services/logging/iLoggerService.h"
-#include "coreCommon/services/platform/iInputService.h"
-#include "coreCommon/services/platform/iPlatformService.h"
+#include "coreCommon/logging/iLoggerService.h"
+#include "coreCommon/platform/iPlatformService.h"
 #include "fakes/fakeLoggers.h"
+#include "fakes/fakePlatform.h"
 
-namespace NC = Nebula::Core;
+#include <memory>
 
 template <typename ServiceInterface> class FakeService : public ServiceInterface
 {
@@ -28,20 +28,35 @@ class FakeLoggerService final : public FakeService<NC::ILoggerService>
 class FakePlatformService final : public FakeService<NC::IPlatformService>
 {
     public:
-    void createWindow() override {};
+    void createWindow() override
+    {
+        window_ = std::make_unique<FakeWindow>();
+    }
+
+    void createInput() override
+    {
+        input_ = std::make_unique<FakeInput>();
+    }
+
     void pollEvents() override {};
     void shutdown() override {};
+
     bool isExitRequested() override
     {
         return false;
     };
-};
 
-class FakeInputService final : public FakeService<NC::IInputService>
-{
-    public:
-    bool isKeyPressed(NC::KeyCode key) override
+    NC::IWindow *getWindow() const override
     {
-        return false;
-    };
+        return window_.get();
+    }
+
+    NC::IInput *getInput() const override
+    {
+        return input_.get();
+    }
+
+    private:
+    std::unique_ptr<FakeWindow> window_;
+    std::unique_ptr<FakeInput> input_;
 };

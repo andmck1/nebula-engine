@@ -1,7 +1,7 @@
 #pragma once
 
-#include "coreCommon/services/logging/iLoggerService.h"
-#include "coreCommon/services/platform/iPlatformService.h"
+#include "coreCommon/logging/iLoggerService.h"
+#include "coreCommon/platform/iPlatformService.h"
 #include "coreCommon/types/returnCodes.h"
 
 #include <CLI/CLI.hpp>

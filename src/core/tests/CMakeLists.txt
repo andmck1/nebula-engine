@@ -1,14 +1,15 @@
 add_executable(nebula-engine-core-tests testMain.cpp
 coreCommon/logging/testILogger.cpp
-coreCommon/logging/testSpdlogConsoleLogger.cpp
+coreCommon/logging/spdlog/testSpdlogConsoleLogger.cpp
 coreCommon/services/testServiceLocator.cpp
-coreCommon/services/logging/testILoggerService.cpp
-coreCommon/services/logging/testSpdlogLoggerService.cpp
-coreCommon/services/platform/testIInputService.cpp
-coreCommon/services/platform/testInputGLFW.cpp
-coreCommon/services/platform/testIPlatformService.cpp
-coreCommon/services/platform/testPlatformLinux.cpp
-coreCommon/services/platform/testWindowGLFW.cpp
+coreCommon/logging/testILoggerService.cpp
+coreCommon/logging/spdlog/testSpdlogLoggerService.cpp
+coreCommon/platform/testIInput.cpp
+coreCommon/platform/glfw/testInputGLFW.cpp
+coreCommon/platform/testIPlatformService.cpp
+coreCommon/platform/linux/testPlatformServiceLinux.cpp
+coreCommon/platform/testIWindow.cpp
+coreCommon/platform/glfw/testWindowGLFW.cpp
 )
 
 target_include_directories(nebula-engine-core-tests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})

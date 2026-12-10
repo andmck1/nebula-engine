@@ -1,8 +1,6 @@
 #pragma once
 #include "coreCommon/logging/iLogger.h"
 
-namespace NC = Nebula::Core;
-
 class FakeLogger final : public NC::ILogger
 {
     public:

@@ -1,4 +1,4 @@
-#include "coreCommon/services/logging/spdlogLoggerService.h"
+#include "coreCommon/logging/spdlog/spdlogLoggerService.h"
 
 NS_NEBULA_CORE_BEGIN
 SpdlogLoggerService::SpdlogLoggerService(std::string loggerName)

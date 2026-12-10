@@ -3,15 +3,16 @@ add_library(
     STATIC
     src/coreCommon/types/returnCodes.cpp
     src/coreCommon/logging/iLogger.cpp
-    src/coreCommon/logging/spdlogConsoleLogger.cpp
+    src/coreCommon/logging/spdlog/spdlogConsoleLogger.cpp
     src/coreCommon/services/serviceLocator.cpp
-    src/coreCommon/services/logging/iLoggerService.cpp
-    src/coreCommon/services/logging/spdlogLoggerService.cpp
-    src/coreCommon/services/platform/iPlatformService.cpp
-    src/coreCommon/services/platform/platformLinux.cpp
-    src/coreCommon/services/platform/windowGLFW.cpp
-    src/coreCommon/services/platform/iInputService.cpp
-    src/coreCommon/services/platform/inputGLFW.cpp
+    src/coreCommon/logging/iLoggerService.cpp
+    src/coreCommon/logging/spdlog/spdlogLoggerService.cpp
+    src/coreCommon/platform/iPlatformService.cpp
+    src/coreCommon/platform/linux/platformServiceLinux.cpp
+    src/coreCommon/platform/iWindow.cpp
+    src/coreCommon/platform/glfw/windowGLFW.cpp
+    src/coreCommon/platform/iInput.cpp
+    src/coreCommon/platform/glfw/inputGLFW.cpp
 )
 
 # make the src directory of this library public (eg. can include with coreCommon/)

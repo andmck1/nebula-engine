@@ -1,7 +1,7 @@
 #pragma once
 
-#include "coreCommon/logging/spdlogConsoleLogger.h"
-#include "coreCommon/services/logging/iLoggerService.h"
+#include "coreCommon/logging/spdlog/spdlogConsoleLogger.h"
+#include "coreCommon/logging/iLoggerService.h"
 #include "namespaces.h"
 
 #include <memory>

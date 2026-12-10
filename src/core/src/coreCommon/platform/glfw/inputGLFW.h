@@ -1,12 +1,12 @@
 #pragma once
 
 #include "GLFW/glfw3.h"
-#include "coreCommon/services/platform/iInputService.h"
+#include "coreCommon/platform/iInput.h"
 #include "namespaces.h"
 #include <unordered_map>
 
 NS_NEBULA_CORE_BEGIN
-class InputGLFW final : public IInputService
+class InputGLFW final : public IInput
 {
     public:
     InputGLFW();

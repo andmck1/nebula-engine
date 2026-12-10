@@ -1,10 +1,11 @@
-#include "coreCommon/services/platform/platformLinux.h"
+#include "coreCommon/platform/linux/platformServiceLinux.h"
 #include "coreCommon/logging/iLogger.h"
-#include "coreCommon/services/logging/iLoggerService.h"
-#include "coreCommon/services/platform/inputGLFW.h"
+#include "coreCommon/logging/iLoggerService.h"
+#include "coreCommon/platform/glfw/inputGLFW.h"
 #include "coreCommon/services/serviceLocator.h"
 
 #include <GLFW/glfw3.h>
+#include <cassert>
 
 NS_NEBULA_CORE_BEGIN
 PlatformLinux::PlatformLinux(const PlatformConfig config)
@@ -17,7 +18,7 @@ PlatformLinux::PlatformLinux(const PlatformConfig config)
 
     if (glfwInit())
     {
-        isGLFWInitialised = true;
+        isGLFWInitialised_ = true;
         logger->debug("GLFW initialised successfully");
         return;
     }
@@ -34,7 +35,7 @@ void PlatformLinux::createWindow()
     ILogger *logger =
         ServiceLocator::getService<ILoggerService>()->getConsoleLogger();
 
-    if (!isGLFWInitialised)
+    if (!isGLFWInitialised_)
     {
         logger->error("Platform not initialised");
         return;
@@ -49,16 +50,25 @@ void PlatformLinux::createWindow()
         config_.window_title.c_str()
     );
 
-    if (!window_->isInitialised())
+    if (!window_->getIsInitialised())
     {
         logger->error("Window creation failed");
         return;
     }
-    input = std::make_unique<InputGLFW>();
-    glfwSetKeyCallback(window_->window, InputGLFW::keyCallback);
 
     glfwShowWindow(window_->window);
     logger->debug("Window created and shown");
+}
+
+void PlatformLinux::createInput()
+{
+    assert(
+        window_ != nullptr && window_->getIsInitialised() &&
+        "Pre-condition: createWindow must succeed before createInput"
+    );
+
+    input_ = std::make_unique<InputGLFW>();
+    glfwSetKeyCallback(window_->window, InputGLFW::keyCallback);
 }
 
 void PlatformLinux::pollEvents()
@@ -80,10 +90,22 @@ void PlatformLinux::shutdown()
 
 bool PlatformLinux::isExitRequested()
 {
-    if (glfwWindowShouldClose(window_->window))
-        return true;
-    if (input->isKeyPressed(KeyCode::escape))
-        return true;
+    if (window_)
+        if (glfwWindowShouldClose(window_->window))
+            return true;
+    if (input_)
+        if (input_->isKeyPressed(KeyCode::ESCAPE))
+            return true;
     return false;
+}
+
+IWindow *PlatformLinux::getWindow() const
+{
+    return window_.get();
+}
+
+IInput *PlatformLinux::getInput() const
+{
+    return input_.get();
 }
 NS_NEBULA_CORE_END
